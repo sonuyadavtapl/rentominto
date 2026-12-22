@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Redirect /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ ./ [R=301,L]
+
+# Redirect *.html -> clean extensionless URL (external browser redirect)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^(.+)\.html$ $1 [R=301,L]
+
+# Internally serve matching .html file when no folder/file exists
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

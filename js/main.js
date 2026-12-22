@@ -587,7 +587,7 @@
      ====================================================================== */
   var quoteEl = document.getElementById('quoteModal'), pending = null;
   function openQuote(code, need, source) {
-    if (!quoteEl) { window.location.href = 'contact.html'; return; }
+    if (!quoteEl) { window.location.href = 'contact'; return; }
     pending = { model: code || '', need: need || 'rent', source: source || 'script' };
     bootstrap.Modal.getOrCreateInstance(quoteEl).show();
   }
